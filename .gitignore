@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+*.log
+vocab_app/__pycache__/

@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <h1 class="mb-4">Quiz / Learning Mode</h1>
+
+        <div class="card p-5 mb-4 shadow-sm">
+            <h2 id="questionWord" class="display-4 mb-3">...</h2>
+            <p id="languageLabel" class="text-muted">Loading...</p>
+
+            <div id="answerArea" class="d-none mt-4">
+                <hr>
+                <div class="row">
+                    <div class="col-4">
+                        <strong>Turkish:</strong><br><span id="ansTR"></span>
+                    </div>
+                    <div class="col-4">
+                        <strong>English:</strong><br><span id="ansEN"></span>
+                    </div>
+                    <div class="col-4">
+                        <strong>Indonesian:</strong><br><span id="ansIND"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button id="revealBtn" class="btn btn-warning btn-lg me-2" onclick="revealAnswer()">Reveal / Göster</button>
+        <button id="nextBtn" class="btn btn-success btn-lg" onclick="loadNextWord()">Next Word / Sonraki</button>
+    </div>
+</div>
+
+<script>
+    let currentWord = null;
+
+    async function loadNextWord() {
+        // Reset UI
+        document.getElementById('answerArea').classList.add('d-none');
+        document.getElementById('revealBtn').disabled = false;
+        document.getElementById('questionWord').innerText = 'Loading...';
+
+        // Fetch new word
+        const response = await fetch('/api/random_word');
+        currentWord = await response.json();
+
+        // Pick a random source language to show (0: TR, 1: EN, 2: IND)
+        const langChoice = Math.floor(Math.random() * 3);
+
+        if (langChoice === 0) {
+            document.getElementById('questionWord').innerText = currentWord.tr;
+            document.getElementById('languageLabel').innerText = 'Translate from Turkish';
+        } else if (langChoice === 1) {
+            document.getElementById('questionWord').innerText = currentWord.en;
+            document.getElementById('languageLabel').innerText = 'Translate from English';
+        } else {
+            document.getElementById('questionWord').innerText = currentWord.ind;
+            document.getElementById('languageLabel').innerText = 'Translate from Indonesian';
+        }
+
+        // Prepare answers
+        document.getElementById('ansTR').innerText = currentWord.tr;
+        document.getElementById('ansEN').innerText = currentWord.en;
+        document.getElementById('ansIND').innerText = currentWord.ind;
+    }
+
+    function revealAnswer() {
+        document.getElementById('answerArea').classList.remove('d-none');
+        document.getElementById('revealBtn').disabled = true;
+    }
+
+    // Load first word on start
+    loadNextWord();
+</script>
+{% endblock %}

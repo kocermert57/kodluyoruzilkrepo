@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1 class="text-center mb-4">Dictionary (Sözlük)</h1>
+        <div class="input-group mb-3">
+            <input type="text" id="searchInput" class="form-control" placeholder="Search for a word (TR, EN, IND)...">
+            <button class="btn btn-primary" type="button" onclick="searchWords()">Search</button>
+        </div>
+    </div>
+</div>
+
+<div class="row" id="resultsArea">
+    <!-- Results will appear here -->
+</div>
+
+<script>
+    async function searchWords() {
+        const query = document.getElementById('searchInput').value;
+        const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
+        const words = await response.json();
+
+        const resultsArea = document.getElementById('resultsArea');
+        resultsArea.innerHTML = '';
+
+        if (words.length === 0) {
+            resultsArea.innerHTML = '<div class="col-12"><div class="alert alert-warning">No words found / Kelime bulunamadı.</div></div>';
+            return;
+        }
+
+        words.forEach(word => {
+            const card = `
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-primary">${word.tr}</h5>
+                            <h6 class="card-subtitle mb-2 text-muted">Turkish</h6>
+                            <hr>
+                            <p class="card-text">
+                                <strong>EN:</strong> ${word.en}<br>
+                                <strong>IND:</strong> ${word.ind}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            resultsArea.innerHTML += card;
+        });
+    }
+
+    // Allow Enter key to search
+    document.getElementById('searchInput').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            searchWords();
+        }
+    });
+</script>
+{% endblock %}

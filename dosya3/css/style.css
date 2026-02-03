@@ -1,46 +1,96 @@
-html{
-    background-color: rgb(206, 176, 102);
+body {
+    font-family: sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    color: #333;
 }
 
-strong{
-    font-size: 15px;
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 1rem 0;
+    text-align: center;
 }
-.bordo{
-    color: #800000;
+
+nav ul {
+    padding: 0;
+    list-style: none;
 }
-h1{
-    color: #800000;
+
+nav ul li {
+    display: inline;
+    margin: 0 15px;
 }
-.italic{
-    font-style: italic  ;
-    font-weight: 700;
+
+nav a {
+    color: #fff;
+    text-decoration: none;
 }
-.main span{
-margin-right: 5px;
+
+main {
+    padding: 20px;
 }
-.main{
-    display: flex;
-    text-align: right;
-    justify-content: right;
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
 }
-.list{
-    display: flex;
-    justify-content: right;
+
+.product-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 15px;
+    text-align: center;
 }
-label{
-   
-    border:1px solid #800000;
+
+.product-card img {
+    max-width: 100%;
+    height: auto;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    margin-top: 0;
+}
+
+.price {
+    color: #007bff;
+    font-weight: bold;
+}
+
+button {
+    background-color: #007bff;
     color: white;
-    background-color: #800000;
-    border-radius: 20px;
-  
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
 }
-article{
-    margin-top: 20px;
+
+button:hover {
+    background-color: #0056b3;
 }
-section{
-    display: flex;
-    flex-direction: column;
-    
-    
+
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+.social-media a {
+    color: #fff;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+.social-media a:hover {
+    text-decoration: underline;
 }
